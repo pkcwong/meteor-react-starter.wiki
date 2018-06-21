@@ -708,3 +708,5 @@ Implementing the feature of removing todo items will be left as an exercise.
 
   }
 ```
+
+That's all for client side, you're a qualified front-end developer.
