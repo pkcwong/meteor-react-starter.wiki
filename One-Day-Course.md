@@ -200,3 +200,237 @@ Now if you visit http://localhost:3000/, you should see a Hello World message.
 More details on ReactJS may be found [here](https://github.com/pkcwong/meteor-react-starter/wiki/ReactJS-Basics).
 
 You may also check the [official ReactJS website](https://reactjs.org/).
+
+### Component
+
+We shall now dive into ReactJS components. Create a directory "components" under "client".
+
+Let's create a todo app where users may view and edit todo tasks. Create a folder "todo-component" under "components", then create a file ```todo-component.jsx```.
+
+Your file structure looks like this.
+
+- client
+  - components
+    - todo-component
+      - ```todo-component.jsx```
+
+Open ```todo-component.jsx``` and write some codes. Here is our starting point.
+
+```JavaScript
+  import React from 'react';
+
+  export class TodoComponent extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  	}
+
+  	render() {
+  		return (
+  			<ul>
+  				<li>
+  					learn MeteorJS
+  				</li>
+  				<li>
+  					learn ReactJS
+  				</li>
+  				<li>
+  					learn MongoDB
+  				</li>
+  			</ul>
+  		);
+  	}
+
+  }
+```
+
+Now go back to ```index-page.jsx``` and make some modifications.
+
+```JavaScript
+  import React from 'react';
+  import { TodoComponent } from "../../components/todo-component/todo-component";
+
+  export class IndexPage extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  	}
+
+  	render() {
+  		return (
+  			<div>
+  				<h1>
+  					Simple Todo App
+  				</h1>
+  				<TodoComponent/>
+  			</div>
+  		);
+  	}
+
+  }
+```
+
+Notice we added an import statement and put our todo-component into the ```render``` function of ```index-page.jsx```.
+
+Now go ahead to http://localhost:3000/ to see the result. You'll see the header "Simple Todo App" and our hardcoded todo list under it.
+
+- the user visits ```/```
+- FlowRouter renders ```IndexPageContainer```
+- ```IndexPageContainer``` is just a wrapper for ```IndexPage```
+- ```IndexPage``` renders
+- ```TodoComponent``` renders as it is a component in ```IndexPage```
+
+#### State
+
+What's good about a todo app when all the data is hardcoded? Lucky ReactJS provides a very convenient way of handling temp data (states).
+
+Let's demonstrate how to initialize temp states.
+
+Modify ```index-page.jsx```.
+
+```JavaScript
+  import React from 'react';
+  import { TodoComponent } from "../../components/todo-component/todo-component";
+
+  export class IndexPage extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  		this.state = {
+  			todo: [
+  				"learn English",
+  				"learn Cantonese",
+  				"learn Bahasa Indonesia"
+  			]
+  		}
+  	}
+
+  	render() {
+  		console.log(this.state);
+  		return (
+  			<div>
+  				<h1>
+  					Simple Todo App
+  				</h1>
+  				<TodoComponent/>
+  			</div>
+  		);
+  	}
+
+  }
+```
+
+So ```IndexPage``` now stores some temp data. Our state variable ```todo``` now holds an array of Strings, our todo list.
+
+If you open your browser console, you will also see the todo state variable printed out, and you will see the array of todos.
+
+#### Props
+
+Let's send this todo list from ```IndexPage``` to ```TodoComponent```. Modify ```index-page.jsx```.
+
+```JavaScript
+  import React from 'react';
+  import { TodoComponent } from "../../components/todo-component/todo-component";
+
+  export class IndexPage extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  		this.state = {
+  			todo: [
+  				"learn English",
+  				"learn Cantonese",
+  				"learn Bahasa Indonesia"
+  			]
+  		}
+  	}
+
+  	render() {
+  		return (
+  			<div>
+  				<h1>
+  					Simple Todo App
+  				</h1>
+  				<TodoComponent
+  					todo={this.state.todo}
+  				/>
+  			</div>
+  		);
+  	}
+
+  }
+```
+
+That's how we send data to other components, very similar to pure HTML. Let's receive it on the other side. Modify ```todo-component.jsx```.
+
+```JavaScript
+  import React from 'react';
+
+  export class TodoComponent extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  	}
+
+  	render() {
+  		console.log("hello from TodoComponent");
+  		console.log(this.props.todo);
+  		return (
+  			<ul>
+  				<li>
+  					learn MeteorJS
+  				</li>
+  				<li>
+  					learn ReactJS
+  				</li>
+  				<li>
+  					learn MongoDB
+  				</li>
+  			</ul>
+  		);
+  	}
+
+  }
+```
+
+Nothing much we just added a ```console.log``` statement. Notice this time we use ```this.props``` instead of ```this.state```.
+
+Now on the console you will see "hello from TodoComponent" and our array of todo sent over from ```IndexPage```.
+
+#### Dynamic Rendering
+
+Now let's replace the hardcoded todo-list with our real data.
+
+```JavaScript
+  import React from 'react';
+
+  export class TodoComponent extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  	}
+
+  	render() {
+  		return (
+  			<ul>
+  				{
+  					this.props.todo.map((item, index) => {
+  						return (
+  							<li
+  								key={index}
+  							>
+  								{item}
+  							</li>
+  						);
+  					})
+  				}
+  			</ul>
+  		);
+  	}
+
+  }
+```
+
+That's some JavaScript. Refresh your browser to see the changes.
+
+And we have it, our todo app dynamically generating new components based on our data.
