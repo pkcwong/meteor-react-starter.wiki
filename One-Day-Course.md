@@ -2,6 +2,8 @@
 
 This is a simple tutorial on getting started with your first MeteorJS + ReactJS web application.
 
+The course assumes you have basic knowledge in HTML and Javascript.
+
 Setting up your environment following this [guide](https://github.com/pkcwong/meteor-react-starter/blob/master/README.md).
 
 Development environment:
@@ -76,7 +78,7 @@ If your server is started, you can navigate to http://localhost:3000, which shou
 
 ## Project Structure
 
-Use your favourite IDE to open the project folder. My personal favourite would be Jetbrains Webstorm.
+Use your favourite IDE to open the project folder. My personal favourite would be [Jetbrains Webstorm](https://www.jetbrains.com/webstorm/).
 
 A MeteorJS project structure looks like this.
 
@@ -88,7 +90,7 @@ A MeteorJS project structure looks like this.
 
 We'll focus on the client side for the first part of the course.
 
-## client
+## Client
 
 The folder structure.
 
@@ -132,6 +134,69 @@ On opening ```container.js``` you should see the following code.
 
 The *FlowRouter* is responsible for mapping a URL to one of our *screens*, which we call routing. As you can see currently the web root ```/``` is mapped to the screen ```IndexPageContainer```.
 
+Official documentation for *FlowRouter* [here](https://github.com/kadirahq/flow-router).
+
 > The ```IndexPageContainer``` is actually a wrapper for ```IndexPage```. You may now temporarily assume the root ```/``` is mapped directly to ```IndexPage```. Why we use a container, we shall explain more later.
 
 So when a user visits http://localhost:3000/, the screen ```IndexPage``` will be rendered and displayed.
+
+### Screen
+
+On opening ```index-page.jsx``` you should see the following code.
+
+```JavaScript
+  import React from 'react';
+
+  export class IndexPage extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  	}
+
+  	render() {
+  		return (
+  			<div/>
+  		);
+  	}
+
+  }
+```
+
+Breakdown of the code:
+
+- import ReactJS
+- create a class ```IndexPage```, which is a ReactJS component
+- receives props and initialize the component by calling ```super(props)```
+- renders the ```IndexPage```
+
+Basically the code translate to: If ```IndexPage``` is to be rendered, display stuff according to the ```render``` function, in our case a ```<div/>```, just for now.
+
+Try replacing the ```<div/>``` with something more interesting, like this.
+
+```JavaScript
+  import React from 'react';
+
+  export class IndexPage extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  	}
+
+  	render() {
+  		return (
+  			<div>
+  				<p>
+  					hello world
+  				</p>
+  			</div>
+  		);
+  	}
+
+  }
+```
+
+Now if you visit http://localhost:3000/, you should see a Hello World message.
+
+More details on ReactJS may be found [here](https://github.com/pkcwong/meteor-react-starter/wiki/ReactJS-Basics).
+
+You may also check the [official ReactJS website](https://reactjs.org/).
