@@ -434,3 +434,277 @@ Now let's replace the hardcoded todo-list with our real data.
 That's some JavaScript. Refresh your browser to see the changes.
 
 And we have it, our todo app dynamically generating new components based on our data.
+
+#### Events and Callbacks
+
+Let's allow users to add new todo items. Add a text input box and a button to ```TodoComponent```.
+
+```JavaScript
+  import React from 'react';
+
+  export class TodoComponent extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  	}
+
+  	render() {
+  		return (
+  			<ul>
+  				{
+  					this.props.todo.map((item, index) => {
+  						return (
+  							<li
+  								key={index}
+  							>
+  								{item}
+  							</li>
+  						);
+  					})
+  				}
+  				<li>
+  					<input/>
+  					<button>
+  						add
+  					</button>
+  				</li>
+  			</ul>
+  		);
+  	}
+
+  }
+```
+
+Not very useful unless we add a button listener.
+
+```JavaScript
+  import React from 'react';
+
+  export class TodoComponent extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  	}
+
+  	render() {
+  		return (
+  			<ul>
+  				{
+  					this.props.todo.map((item, index) => {
+  						return (
+  							<li
+  								key={index}
+  							>
+  								{item}
+  							</li>
+  						);
+  					})
+  				}
+  				<li>
+  					<input/>
+  					<button
+  						onClick={() => {
+  							console.log($("input").val());
+  						}}
+  					>
+  						add
+  					</button>
+  				</li>
+  			</ul>
+  		);
+  	}
+
+  }
+```
+
+Open ```index-page.jsx``` and add a listener for adding new items.
+
+```JavaScript
+  import React from 'react';
+  import { TodoComponent } from "../../components/todo-component/todo-component";
+
+  export class IndexPage extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  		this.state = {
+  			todo: [
+  				"learn English",
+  				"learn Cantonese",
+  				"learn Bahasa Indonesia"
+  			]
+  		}
+  	}
+
+  	render() {
+  		return (
+  			<div>
+  				<h1>
+  					Simple Todo App
+  				</h1>
+  				<TodoComponent
+  					todo={this.state.todo}
+  					onAddTodo={(todo) => {
+  						let todoArray = this.state.todo;
+  						todoArray.push(todo);
+  						this.setState({
+  							todo: todoArray
+  						});
+  					}}
+  				/>
+  			</div>
+  		);
+  	}
+
+  }
+```
+
+Note that we passed a new prop ```onAddTodo```, which is a function that accepts a new todo item. The function when invoked will add a new item to our state variable ```this.state.todo```. The built-in function ```this.setState``` is used to set new states.
+
+Let's invoke it on ```TodoComponent``` side. Modify ```todo-component.jsx```.
+
+```JavaScript
+  import React from 'react';
+
+  export class TodoComponent extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  	}
+
+  	render() {
+  		return (
+  			<ul>
+  				{
+  					this.props.todo.map((item, index) => {
+  						return (
+  							<li
+  								key={index}
+  							>
+  								{item}
+  							</li>
+  						);
+  					})
+  				}
+  				<li>
+  					<input/>
+  					<button
+  						onClick={() => {
+  							this.props.onAddTodo($("input").val());
+  							$("input").val("");
+  						}}
+  					>
+  						add
+  					</button>
+  				</li>
+  			</ul>
+  		);
+  	}
+
+  }
+```
+
+Fully functional now, users may add more items into the todo-list.
+
+Implementing the feature of removing todo items will be left as an exercise.
+
+```JavaScript
+
+  /* index-page.jsx */
+
+  import React from 'react';
+  import { TodoComponent } from "../../components/todo-component/todo-component";
+
+  export class IndexPage extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  		this.state = {
+  			todo: [
+  				"learn English",
+  				"learn Cantonese",
+  				"learn Bahasa Indonesia"
+  			]
+  		}
+  	}
+
+  	render() {
+  		return (
+  			<div>
+  				<h1>
+  					Simple Todo App
+  				</h1>
+  				<TodoComponent
+  					todo={this.state.todo}
+  					onAddTodo={(todo) => {
+  						let todoArray = this.state.todo;
+  						todoArray.push(todo);
+  						this.setState({
+  							todo: todoArray
+  						});
+  					}}
+  					onRemoveTodo={(todo) => {
+  						let todoArray = this.state.todo;
+  						todoArray.splice(todoArray.indexOf(todo), 1);
+  						this.setState({
+  							todo: todoArray
+  						});
+  					}}
+  				/>
+  			</div>
+  		);
+  	}
+
+  }
+```
+
+```JavaScript
+
+  /* todo-component.jsx */
+
+  import React from 'react';
+
+  export class TodoComponent extends React.Component {
+
+  	constructor(props) {
+  		super(props);
+  	}
+
+  	render() {
+  		return (
+  			<ul>
+  				{
+  					this.props.todo.map((item, index) => {
+  						return (
+  							<li
+  								key={index}
+  							>
+  								{item}
+  								<button
+  									onClick={() => {
+  										this.props.onRemoveTodo(item);
+  									}}
+  								>
+  									remove
+  								</button>
+  							</li>
+  						);
+  					})
+  				}
+  				<li>
+  					<input/>
+  					<button
+  						onClick={() => {
+  							this.props.onAddTodo($("input").val());
+  							$("input").val("");
+  						}}
+  					>
+  						add
+  					</button>
+  				</li>
+  			</ul>
+  		);
+  	}
+
+  }
+```
