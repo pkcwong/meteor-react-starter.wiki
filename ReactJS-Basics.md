@@ -98,3 +98,4 @@ You may call ```this.setState(state)``` here, but keep in mind to wrap it in an 
 The ```componentWillUnmount``` is called before the web page is destroyed. This is an opportunity to clean up resources, such as ```setInterval```.
 
 You should not call ```this.setState(state)``` as it will have no effect.
+
